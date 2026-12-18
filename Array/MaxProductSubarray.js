@@ -1,24 +1,19 @@
-const arr = [1, 2, -3, 0, -4, -5];
+const nums = [1, 2, -3, 0, -4, -5];
 
-const maxProduct = (arr) => {
-  let max = arr[0],
-    currMax = arr[0],
-    currMin = arr[0];
+const maxProduct = (nums) => {
+  let res = Math.max(...nums);
+  let currMax = 1,
+    currMin = 1;
 
-  for (let i = 1; i < arr.length; i++) {
-    let curr = arr[i];
+  for (let num of nums) {
+    let temp = currMax * num;
+    currMax = Math.max(temp, currMin * num, num);
+    currMin = Math.min(temp, currMin * num, num);
 
-    if (curr < 0) {
-      [currMax, currMin] = [currMin, currMax];
-    }
-
-    currMax = Math.max(curr, currMax * curr);
-    currMin = Math.min(curr, currMin * curr);
-
-    max = Math.max(max, currMax);
+    res = Math.max(res, currMax);
   }
 
-  return max;
+  return res;
 };
 
 console.group(maxProduct(arr));
