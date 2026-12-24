@@ -13,18 +13,25 @@ const getDetails = function (city, country) {
       "lives in" +
       " " +
       city +
-      "," +
+      ", " +
       country,
   );
 };
 
-Function.prototype.myCall = function (context = {}, ...args) {
+Function.prototype.myCall = function (context, ...args) {
   if (typeof this !== "function") {
-    throw new Error("Not a function");
+    throw new TypeError("Not a function");
   }
 
-  context.fn = this;
-  context.fn(...args);
+  context = Object(context) || globalThis;
+
+  const key = Symbol("fn");
+  context[key] = this;
+
+  const result = context[key](...args);
+  delete context[key];
+
+  return result;
 };
 
 getDetails.myCall(person, "Delhi", "India");
